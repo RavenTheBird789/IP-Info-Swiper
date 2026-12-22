@@ -205,13 +205,17 @@ def del_all():
 def main():
     print(green("1. Get info from an IP Address"))
     print(green("2. Delete all IP Address info"))
-    user_input = input(green("Please choose an option (1 or 2): ")).strip()
+    print(green("3. Exit"))
+    user_input = input(green("Please choose an option (1-3): ")).strip()
     if user_input == "1":
         os.system('cls' if os.name == 'nt' else 'clear')
         ip();
     elif user_input == "2":
         os.system('cls' if os.name == 'nt' else 'clear')
         del_all();
+    elif user_input == "3":
+        os.system('cls' if os.name == 'nt' else 'clear')
+        exit_animation()
     else:
         os.system('cls' if os.name == 'nt' else 'clear')
         print(red("Invalid Input"))
