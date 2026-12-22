@@ -4,6 +4,8 @@ import requests
 import json
 import time
 import os
+import glob
+import subprocess
 
 def green(text: str) -> str:
     return f"\033[92m{text}\033[0m"
@@ -20,14 +22,14 @@ emptySpace = " "
 Wh = '\033[1;37m' # White color
 Gr = '\033[1;32m' # Green color
 
-def trademark(ip_info_func):
+def trademark(main_func):
     def wrapper(*args, **kwargs):
         print(green(equalSign * 20))
         print(green(bold((emptySpace * 3) + "IP Info Swiper")))
         print(green(equalSign * 20))
         print(red("By: RavenTheBird789"))
         print(green(equalSign * 20))
-        return ip_info_func(*args, **kwargs)
+        return main_func(*args, **kwargs)
     return wrapper
 
 def exit_animation():
@@ -141,7 +143,7 @@ def get_ip_info(ip_address):
         time.sleep(3)
 
 @trademark
-def main():
+def ip():
     while True:
         ip_address = input(green("Enter an IP address: ")).strip()
         get_ip_info(ip_address)
@@ -151,14 +153,71 @@ def main():
             prompt = input(green("\nWould you like to use the tool again? (yes/no): ")).strip().lower()
             if prompt == "yes":
                 os.system('cls' if os.name == 'nt' else 'clear')
-                main()
+                ip()
             elif prompt == "no":
-                exit_animation()
+                sec_prompt = input(green("Would you like to return to the main menu? (yes/no): ")).strip().lower()
+                if sec_prompt == "yes":
+                    os.system('cls' if os.name == 'nt' else 'clear')
+                    main()
+                elif sec_prompt == "no":
+                    os.system('cls' if os.name == 'nt' else 'clear')
+                    exit_animation()
+                else:
+                    os.system('cls' if os.name == 'nt' else 'clear')
+                    print(red("Invalid Input"))
+                    time.sleep(3)
+                    os.system('cls' if os.name == 'nt' else 'clear')
+                    main();
             else:
                 os.system('cls' if os.name == 'nt' else 'clear')
                 print(red("Invalid Input"))
                 time.sleep(3)
                 os.system('cls' if os.name == 'nt' else 'clear')
+                main();
+
+def run_script(command):
+    try:
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
+        print(result.stdout)
+    except subprocess.CalledProcessError as e:
+        print(f"Error occurred (Exit Code {e.returncode}):")
+        print(e.stderr)
+
+def del_all():
+    if glob.glob("ip_addr_info*.txt"):
+        if os.name == "nt":
+            success = run_script(["powershell.exe", "-ExecutionPolicy", "Bypass",
+                                  "-File", "delete-files.ps1"])
+        else:
+            success = run_script(["bash", "delete_files.sh"])
+
+        if success:
+            os.system('cls' if os.name == 'nt' else 'clear')
+            print(green("All text files have been successfully deleted!"))
+    else:
+        print(red("No matching files found."))
+
+    time.sleep(3)
+    os.system('cls' if os.name == 'nt' else 'clear')
+    main()
+
+@trademark
+def main():
+    print(green("1. Get info from an IP Address"))
+    print(green("2. Delete all IP Address info"))
+    user_input = input(green("Please choose an option (1 or 2): ")).strip()
+    if user_input == "1":
+        os.system('cls' if os.name == 'nt' else 'clear')
+        ip();
+    elif user_input == "2":
+        os.system('cls' if os.name == 'nt' else 'clear')
+        del_all();
+    else:
+        os.system('cls' if os.name == 'nt' else 'clear')
+        print(red("Invalid Input"))
+        time.sleep(3)
+        os.system('cls' if os.name == 'nt' else 'clear')
+        main();
 
 if __name__ == "__main__":
     main()
