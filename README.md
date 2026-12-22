@@ -1,12 +1,11 @@
 # IP Info Swiper ℹ️🔍
-Python script that uses the ipwho.is and google maps API's to pull information about a given IP address and return it to the user
+Python script that uses the ipwho.is and Google Maps API's to pull information about a given IP Address and return it to the user
 
 ![Alt text](images/Screenshot_20260809_192758_Termux.jpg)
 
 Requirements:
 
-1. Ensure the latest version of python in installed in your terminal (python 3.x)
-2. Ensure you have a virtual env for the required python library (If you don't, one can easily be created by executing the command "python3 -m venv env")
+* Ensure the latest version of python in installed in your terminal (python 3.9+)
 
 Recommendations:
 * Use a VPN while using this tool (Proton or Mullvad are encouraged)
