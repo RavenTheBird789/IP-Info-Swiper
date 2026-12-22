@@ -65,3 +65,5 @@ Notes:
 
 Updates:
 * Built-in python os library utilized to document findings from IP Addresses locally
+* Main menu included which presents users with different options via the CLI
+* Bash and PowerShell scripts (Depending on the users OS) added to delete text files containing locally documented IP Intelligence findings at the users discretion
