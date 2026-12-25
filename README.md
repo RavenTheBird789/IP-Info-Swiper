@@ -28,7 +28,7 @@ To run
 python3 ip_info.py
 ```
 
-Optional shortcut
+Optional shortcut (in bash)
 
 ```bash
 alias ipinfo="python3 ip_info.py"
